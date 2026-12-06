@@ -159,3 +159,5 @@ Notation : graine 1 uniquement, feuilles blind_sheet --split test --seed 1 (cle 
 - Règle fixée avant les résultats : v2.1 retenue si les faux refus baissent. Critère non satisfait ; v2.1 gardée comme version de travail pour la langue et la normalisation des refus : écart à la règle assumé.
 - Erreurs de fond observées malgré des citations correctes : q022 (phosphore), q032, q034. À traiter dans l'évaluation humaine.
 - Ollama a coupé la connexion 2 fois (mémoire probable), rattrapé par 3 essais automatiques.
+- 2026-11-29 : ajout de 8 questions hors_domaine (q066-q073) au dev uniquement, après le gel, pour tester le refus. Test inchangé. Résultat : 12/12 refus hors périmètre (10 hors domaine, 2 hors corpus) en v2 comme en v2.1. v2 a refusé en français 2 questions arabes sur 4 ; v2.1 les refuse en arabe.
+- Ollama : erreur HTTP 500 « model runner has unexpectedly stopped » (ressources), rattrapée par la reprise automatique.
