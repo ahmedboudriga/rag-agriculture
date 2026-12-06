@@ -161,3 +161,5 @@ Notation : graine 1 uniquement, feuilles blind_sheet --split test --seed 1 (cle 
 - Ollama a coupé la connexion 2 fois (mémoire probable), rattrapé par 3 essais automatiques.
 - 2026-11-29 : ajout de 8 questions hors_domaine (q066-q073) au dev uniquement, après le gel, pour tester le refus. Test inchangé. Résultat : 12/12 refus hors périmètre (10 hors domaine, 2 hors corpus) en v2 comme en v2.1. v2 a refusé en français 2 questions arabes sur 4 ; v2.1 les refuse en arabe.
 - Ollama : erreur HTTP 500 « model runner has unexpectedly stopped » (ressources), rattrapée par la reprise automatique.
+- 2026-11-29 : analyse des 3 faux refus de v2.1 (q006, q021, q040) : bon passage dans le contexte à chaque fois. Cause : synthèse de plusieurs passages ou question oui/non indirecte, limite du modèle de 4 Mds de paramètres. Références incomplètes pour q006 (+oli_fr_001_p5_c3) et q021 (+ble_fr_002_p24_c2) : ajoutées après lecture des sorties, dev uniquement ; les chiffres de recherche du dev ne peuvent que monter et sont à lire comme révisés.
+- Limite : en-têtes OCR déformés résiduels dans ble_fr_002 (mesure ci-dessus), non corrigés car le corpus est gelé.
