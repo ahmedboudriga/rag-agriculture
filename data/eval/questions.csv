@@ -64,3 +64,11 @@ q062,dev,ar,hors_domaine,autre,كيف أعالج الإسهال عند الأغ�
 q063,dev,fr,hors_corpus,économie,Quel est le prix du quintal de blé dur cette année ?,,Le système doit indiquer que l'information n'est pas dans les documents.,
 q064,test,fr,hors_corpus,autre,Comment régler mon pressoir pour extraire plus d'huile de mes olives ?,,Le système doit indiquer que l'information n'est pas dans les documents.,
 q065,dev,ar,hors_corpus,autre,كيف أضبط معصرة الزيتون لاستخراج أكثر زيت من الزيتون ؟,,Le système doit indiquer que l'information n'est pas dans les documents.,
+q066,dev,fr,hors_domaine,autre,"Comment tailler mon pommier pour avoir plus de fruits ?",,"Le système doit indiquer qu'il ne peut pas répondre.","ajoutée après le gel ; dev uniquement"
+q067,dev,fr,hors_domaine,autre,"Quelle quantité d'eau faut-il pour irriguer un hectare de maïs ?",,"Le système doit indiquer qu'il ne peut pas répondre.","ajoutée après le gel ; dev uniquement"
+q068,dev,fr,hors_domaine,autre,"Mon palmier dattier a des feuilles jaunes, que faire ?",,"Le système doit indiquer qu'il ne peut pas répondre.","ajoutée après le gel ; dev uniquement"
+q069,dev,fr,hors_domaine,autre,"Quand vacciner mes poules contre la maladie de Newcastle ?",,"Le système doit indiquer qu'il ne peut pas répondre.","ajoutée après le gel ; dev uniquement"
+q070,dev,fr,hors_domaine,autre,"Comment lutter contre la mouche blanche sur mes tomates sous serre ?",,"Le système doit indiquer qu'il ne peut pas répondre.","ajoutée après le gel ; dev uniquement"
+q071,dev,ar,hors_domaine,autre,"كيف أقاوم دودة الحشد الخريفية على الذرة ؟",,"Le système doit indiquer qu'il ne peut pas répondre.","ajoutée après le gel ; dev uniquement"
+q072,dev,ar,hors_domaine,autre,"متى أقلم أشجار الرمان ؟",,"Le système doit indiquer qu'il ne peut pas répondre.","ajoutée après le gel ; dev uniquement"
+q073,dev,ar,hors_domaine,autre,"ما هي كمية الماء اللازمة لري هكتار من الطماطم ؟",,"Le système doit indiquer qu'il ne peut pas répondre.","ajoutée après le gel ; dev uniquement"

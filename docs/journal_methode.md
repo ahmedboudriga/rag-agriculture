@@ -149,3 +149,13 @@ identiques, 7 a 2 versions, 9 a 3 versions ; bm25 13 / 12 / 7.
 gen_summary (comptes de reponses sur 84) : refus de questions a reponse llm_seul 40, bm25 21, hybrid 15 ; hors perimetre refuses 12/12 pour les 3 modes ;
 citations invalides : bm25 1, hybrid 5 (dev hybride v3 equiv : 0 sur 33). Aucune reponse du test n'a ete lue a ce stade.
 Notation : graine 1 uniquement, feuilles blind_sheet --split test --seed 1 (cle locale, non commitee avant la fin de la notation).
+- 2026-12-05 : ajout de 8 questions hors_domaine (q066-q073) au dev uniquement, après le gel, pour régler le refus. Test inchangé.
+- 2026-12-06 : ajout de 8 questions hors_domaine (q066-q073) au dev uniquement, après le gel, pour régler le refus. Test inchangé.
+
+## Génération (étape 6, dev)
+- Modèle : gemma3:4b via Ollama, CPU, T=0, graine 42, 5 passages (hybride α=0,7), contexte 4096-8192.
+- v2 (référence) : 3/24 faux refus, 2/23 réponses en mauvaise langue, 4/4 refus hors périmètre (4 questions).
+- v2.1 (consigne de langue, refus exact, assouplissement du refus) : 3/24 faux refus (les mêmes), 0/22 mauvaise langue.
+- Règle fixée avant les résultats : v2.1 retenue si les faux refus baissent. Critère non satisfait ; v2.1 gardée comme version de travail pour la langue et la normalisation des refus : écart à la règle assumé.
+- Erreurs de fond observées malgré des citations correctes : q022 (phosphore), q032, q034. À traiter dans l'évaluation humaine.
+- Ollama a coupé la connexion 2 fois (mémoire probable), rattrapé par 3 essais automatiques.
