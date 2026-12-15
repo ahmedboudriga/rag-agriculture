@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--top-k", type=int, default=None)
     ap.add_argument("--prompt", default="", help="version du prompt : v2 (référence) ou v2.1")
+    ap.add_argument("--retriever", default="hybrid", choices=["hybrid", "bm25", "dense"])
     ap.add_argument("--tag", default="")
     ap.add_argument("--host", default=os.environ.get("OLLAMA_HOST", "http://localhost:11434"))
     a = ap.parse_args()
@@ -66,7 +67,9 @@ def main():
     if a.limit:
         qs = qs[:a.limit]
 
-    tag = a.tag or f"{modele}_{a.split}_t{temp}_s{seed}_{version}".replace(":", "-").replace("/", "-")
+    sans = VERSIONS[version].get("sans_recherche", False)
+    suffixe = "" if sans or a.retriever == "hybrid" else f"_{a.retriever}"
+    tag = a.tag or f"{modele}_{a.split}_t{temp}_s{seed}_{version}{suffixe}".replace(":", "-").replace("/", "-")
     sortie = res / f"generation_{tag}{'_smoke' if a.smoke else ''}.jsonl"
     faits = set()
     if sortie.exists():
@@ -77,14 +80,19 @@ def main():
     if not restant:
         return
 
-    print("chargement de la recherche (BM25 + E5 + hybride)...")
-    retr, bm25, dense = construire_retriever(cfg, passages)
+    if sans:
+        retr = bm25 = dense = None
+    else:
+        print("chargement de la recherche (BM25 + E5 + hybride)...")
+        hybride, bm25, dense = construire_retriever(cfg, passages)
+        retr = {"hybrid": hybride, "bm25": bm25, "dense": dense}[a.retriever]
     llm = dict(modele=modele, host=a.host, temperature=temp, seed=seed,
                num_ctx=g.get("num_ctx", 8192), num_predict=g.get("num_predict", 350))
     for i, r in enumerate(restant, 1):
         out = repondre(r["question"], retr, bm25, dense, passages, k, llm, version)
         ligne = dict(qid=r["qid"], langue=r["langue"], type=r["type"], question=r["question"], modele=modele,
                      temperature=temp, seed=seed, prompt_version=version, split=a.split,
+                     retriever=None if sans else a.retriever,
                      date=datetime.datetime.now().isoformat(timespec="seconds"), **out)
         with open(sortie, "a", encoding="utf-8") as f:
             f.write(json.dumps(ligne, ensure_ascii=False) + "\n")

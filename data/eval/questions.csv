@@ -72,3 +72,5 @@ q070,dev,fr,hors_domaine,autre,Comment lutter contre la mouche blanche sur mes t
 q071,dev,ar,hors_domaine,autre,كيف أقاوم دودة الحشد الخريفية على الذرة ؟,,Le système doit indiquer qu'il ne peut pas répondre.,ajoutée après le gel ; dev uniquement
 q072,dev,ar,hors_domaine,autre,متى أقلم أشجار الرمان ؟,,Le système doit indiquer qu'il ne peut pas répondre.,ajoutée après le gel ; dev uniquement
 q073,dev,ar,hors_domaine,autre,ما هي كمية الماء اللازمة لري هكتار من الطماطم ؟,,Le système doit indiquer qu'il ne peut pas répondre.,ajoutée après le gel ; dev uniquement
+q074,dev,fr,hors_corpus,autre,Quelle machine choisir pour récolter mes olives mécaniquement ?,,Le système doit indiquer que l'information n'est pas dans les documents.,ajoutée après le gel ; dev uniquement
+q075,dev,fr,hors_corpus,autre,Comment multiplier mes oliviers par bouturage ?,,Le système doit indiquer que l'information n'est pas dans les documents.,ajoutée après le gel ; dev uniquement ; passages voisins sur les boutures (irrigation après plantation)

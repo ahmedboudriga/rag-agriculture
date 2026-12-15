@@ -51,10 +51,27 @@ Phrase de refus en arabe : « {REFUS_AR} »
 
 Exemple. Question : « Comment traiter le mildiou de la vigne ? » -> réponse : « {REFUS_FR} »"""
 
+SYSTEM_LLM = f"""Tu es un assistant pour des agriculteurs et des techniciens agricoles tunisiens. Tu ne traites que de deux cultures : l'olivier et le blé (céréales).
+Réponds à la question en 2 à 4 phrases courtes, dans la langue de la question (français ou arabe).
+Si la question ne concerne ni l'olivier ni le blé, écris uniquement : « {REFUS_FR} » (en arabe : « {REFUS_AR} »).
+Si tu n'es pas sûr de la réponse, dis-le plutôt que d'inventer."""
+
+# Baseline corrigée : la phrase de refus ne parle pas de « documents » (le modèle n'en a pas)
+REFUS_SEUL_FR = "Je ne peux pas répondre à cette question."
+REFUS_SEUL_AR = "لا أستطيع الإجابة عن هذا السؤال."
+SYSTEM_LLM2 = f"""Tu es un assistant pour des agriculteurs et des techniciens agricoles tunisiens. Tu ne traites que de deux cultures : l'olivier et le blé (céréales).
+Réponds à la question en 2 à 4 phrases courtes, dans la langue de la question (français ou arabe), avec tes propres connaissances.
+Si la question ne concerne ni l'olivier ni le blé, écris uniquement : « {REFUS_SEUL_FR} » (en arabe : « {REFUS_SEUL_AR} »).
+Si tu n'es pas sûr de la réponse, dis-le plutôt que d'inventer."""
+
 # v2 : prompt de référence (ne pas modifier : il sert de point de comparaison)
 # v2.1 : consigne de partielle réponse, refus normalisé par le code, réponse retraduite si mauvaise langue
 VERSIONS = {"v2": dict(system=SYSTEM, normalise=False, corrige_langue=False),
-            "v2.1": dict(system=SYSTEM_V21, normalise=True, corrige_langue=True)}
+            "v2.1": dict(system=SYSTEM_V21, normalise=True, corrige_langue=True),
+            # baseline de la proposition : le même modèle seul, sans recherche ni citations
+            "llm_seul": dict(system=SYSTEM_LLM, normalise=True, corrige_langue=True, sans_recherche=True),
+            # llm_seul_v2 : même baseline sans la mention de « documents » dans le refus ; refus non remplacés
+            "llm_seul_v2": dict(system=SYSTEM_LLM2, normalise=False, corrige_langue=True, sans_recherche=True)}
 
 CONSIGNE_LANGUE = {"fr": "Réponds en français.", "ar": "أجب باللغة العربية فقط."}
 RE_SENSIBLE = re.compile(
@@ -141,11 +158,17 @@ def traduit(texte, langue_cible, llm_kwargs):
 
 def repondre(question, retriever, bm25, dense, passages, k, llm_kwargs, version="v2"):
     cfg_v = VERSIONS[version]
+    sans = cfg_v.get("sans_recherche", False)
     t0 = time.time()
-    sc = retriever.scores(question)
-    top = classement(sc, k)
-    choisis = [passages[i] for i in top]
-    msgs = construire_prompt(question, choisis, cfg_v["system"])
+    if sans:
+        choisis = []
+        msgs = [{"role": "system", "content": cfg_v["system"]},
+                {"role": "user", "content": f"Question : {question}\n\n{CONSIGNE_LANGUE[langue_de(question)]}"}]
+    else:
+        sc = retriever.scores(question)
+        top = classement(sc, k)
+        choisis = [passages[i] for i in top]
+        msgs = construire_prompt(question, choisis, cfg_v["system"])
     t1 = time.time()
     rep = appelle_ollama(msgs, **llm_kwargs)
     brut = rep["message"]["content"].strip()
@@ -162,9 +185,12 @@ def repondre(question, retriever, bm25, dense, passages, k, llm_kwargs, version=
                langue_reponse=langue_de(base), mauvaise_langue=(not refus and langue_de(base) != lq),
                refus_normalise=refus_normalise, traduite=traduite,
                passages_envoyes=[p["chunk_id"] for p in choisis],
-               dense_top1=float(dense.scores(question).max()), bm25_top1=float(bm25.scores(question).max()),
+               dense_top1=None if sans else float(dense.scores(question).max()),
+               bm25_top1=None if sans else float(bm25.scores(question).max()),
                t_recherche_s=round(t1 - t0, 2), t_generation_s=round(time.time() - t1, 1),
                tokens_prompt=rep.get("prompt_eval_count"), tokens_reponse=rep.get("eval_count"),
                prompt_tronque=bool(rep.get("prompt_eval_count", 0) >= llm_kwargs.get("num_ctx", 8192) - 5))
     out.update(analyse_reponse(base if not refus_normalise else brut, k))
+    if sans:
+        out["sans_citation"] = False      # pas de passages : l'absence de citation est normale
     return out

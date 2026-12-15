@@ -24,8 +24,9 @@ def main():
     rep = [r for r in R if r["type"] == "answerable"]
     hors = [r for r in R if r["type"] != "answerable"]
     gold = lambda r: {g.strip() for g in Q[r["qid"]]["gold_chunk_ids"].split(";") if g.strip()}
-    ctx_ok = [r for r in rep if gold(r) & set(r["passages_envoyes"])]
-    ctx_ko = [r for r in rep if not gold(r) & set(r["passages_envoyes"])]
+    sans = R[0]["prompt_version"].startswith("llm_seul")      # pas de passages : tout compte comme « contexte présent »
+    ctx_ok = rep if sans else [r for r in rep if gold(r) & set(r["passages_envoyes"])]
+    ctx_ko = [] if sans else [r for r in rep if not gold(r) & set(r["passages_envoyes"])]
 
     print(f"{a.fichier} : {len(R)} réponses, prompt {R[0]['prompt_version']}, T={R[0]['temperature']}, seed={R[0]['seed']}")
     print(f"temps de génération moyen : {sum(r['t_generation_s'] for r in R) / len(R):.0f} s ; "
