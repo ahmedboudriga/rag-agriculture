@@ -27,24 +27,6 @@ from src.retrieval.retrievers import (BM25Index, DenseIndex, HybridPondere, Hybr
 KS = (1, 3, 5, 10)
 
 
-import os as _os
-EQUIV = {}
-if _os.path.exists("docs/passages_equivalents.json"):
-    with open("docs/passages_equivalents.json", encoding="utf-8") as _f:
-        EQUIV = json.load(_f)
-
-
-def corriger(rang_ids, gold):
-    """Classement dedoublonne (premiere copie de chaque contenu) et references ramenees a leur forme canonique."""
-    vus, rang = set(), []
-    for c in rang_ids:
-        classe = EQUIV.get(c, c)
-        if classe not in vus:
-            vus.add(classe)
-            rang.append(classe)
-    return rang, {EQUIV.get(g, g) for g in gold}
-
-
 def metriques(rang_ids, gold, ks=KS):
     """rang_ids : liste ordonnée d'identifiants (au moins 100) ; gold : ensemble d'identifiants."""
     out = {}
@@ -70,8 +52,6 @@ def main():
     ap.add_argument("--config", default="configs/config.yaml")
     ap.add_argument("--questions", default="data/eval/questions.csv")
     ap.add_argument("--split", default="dev", choices=["dev", "test"])
-    ap.add_argument("--equiv", action="store_true",
-                    help="corrige les doublons : classement dedoublonne, une copie du bon passage compte")
     ap.add_argument("--final", action="store_true", help="obligatoire pour le test")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--no-dense", action="store_true")
@@ -86,6 +66,9 @@ def main():
     if a.split == "test":
         if not a.final:
             sys.exit("Le jeu de test se lit une seule fois, en fin de projet : relancez avec --final.")
+        if not a.bm25_hybride:
+            sys.exit("Sur le test, la variante BM25 de l'hybride doit être fixée d'avance (choisie sur le dev) : "
+                     "ajoutez --bm25-hybride plain. Choisir sur le test serait une fuite.")
         if journal.exists() and not a.force:
             sys.exit(f"Le test a déjà été utilisé ({journal}). Refus.")
 
@@ -111,8 +94,6 @@ def main():
         for r in rep:
             gold = {g.strip() for g in r["gold_chunk_ids"].split(";") if g.strip()}
             rang = [ids[i] for i in classement(idx.scores(r["question"]), 100)]
-            if a.equiv:
-                rang, gold = corriger(rang, gold)
             tot.append(metriques(rang, gold))
         return tot
 
@@ -138,18 +119,13 @@ def main():
         for r in questions:
             sc = idx.scores(r["question"])
             top = classement(sc, 100)
-            rang_ids = [ids[j] for j in top]
             prem = ""
             if r["type"] == "answerable":
                 gold = {g.strip() for g in r["gold_chunk_ids"].split(";") if g.strip()}
-                if a.equiv:
-                    rang_ids, gold = corriger(rang_ids, gold)
-                prem = next((i + 1 for i, c in enumerate(rang_ids) if c in gold), "")
-            elif a.equiv:
-                rang_ids, _ = corriger(rang_ids, set())
+                prem = next((i + 1 for i, j in enumerate(top) if ids[j] in gold), "")
             lignes.append(dict(qid=r["qid"], langue=r["langue"], type=r["type"], theme=r["theme"], methode=nom,
                                rang_premier_gold=prem, top1_score=f"{sc[top[0]]:.4f}",
-                               top5=";".join(rang_ids[:5])))
+                               top5=";".join(ids[j] for j in top[:5])))
 
     colonnes = ["hit@1", "hit@3", "hit@5", "hit@10", "recall@5", "recall@10", "mrr", "ndcg@10"]
     print(f"\n{'méthode':14}" + "".join(f"{c:>10}" for c in colonnes))
@@ -159,7 +135,7 @@ def main():
     for nom, v in resultats.items():
         print(f"{nom:14}" + "".join(f"{v.get(c, float('nan')):10.3f}" for c in ("mrr_fr", "mrr_ar", "hit@5_fr", "hit@5_ar")))
 
-    base = f"retrieval_{a.split}" + ("_equiv" if a.equiv else "")
+    base = f"retrieval_{a.split}"
     json.dump(dict(split=a.split, n_questions=len(rep), bm25_hybride=choisi, questions_sha256=sha(a.questions),
                    date=datetime.datetime.now().isoformat(timespec="seconds"), resultats=resultats),
               open(res_dir / f"{base}.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
