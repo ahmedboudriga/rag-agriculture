@@ -1,2 +1,13 @@
 2026-12-01T23:53:30 test lu, questions 37399aa5c0a5
 2026-12-01T23:53:32+01:00 retrieval_eval --split test --final --equiv --bm25-hybride plain
+2026-12-15T12:02:47 génération test lue : gemma3-4b_test_t0.3_s1_llm_seul_v2
+2026-12-15T12:24:18 génération test lue : gemma3-4b_test_t0.3_s1_v2.1_bm25
+2026-12-15T12:45:54 génération test lue : gemma3-4b_test_t0.3_s1_v2.1
+2026-12-15T12:50:51 génération test lue : gemma3-4b_test_t0.3_s2_llm_seul_v2
+2026-12-15T13:14:22 génération test lue : gemma3-4b_test_t0.3_s2_v2.1_bm25
+2026-12-15T13:35:44 génération test lue : gemma3-4b_test_t0.3_s2_v2.1
+2026-12-15T13:40:41 génération test lue : gemma3-4b_test_t0.3_s3_llm_seul_v2
+2026-12-15T14:00:51 génération test lue : gemma3-4b_test_t0.3_s3_v2.1_bm25
+2026-12-15T15:55:07 génération test lue : gemma3-4b_test_t0.3_s3_v2.1
+2026-12-21T17:16:05 test lu, questions 905a1ca0ca79
+2026-12-21T17:19:00 test lu, questions 905a1ca0ca79

@@ -1,0 +1,143 @@
+{
+  "A LLM seul": {
+    "par_graine": {
+      "1": {
+        "questions avec réponse": 28,
+        "questions hors périmètre": 4,
+        "refus sur questions avec réponse": 0.14285714285714285,
+        "refus sur questions hors périmètre": 1.0,
+        "réponses données": 24,
+        "mauvaise langue": 0,
+        "retraduites par le code": 0,
+        "sans citation (RAG)": 0,
+        "citation invalide": 0,
+        "temps de génération moyen (s)": 9.209375
+      },
+      "2": {
+        "questions avec réponse": 28,
+        "questions hors périmètre": 4,
+        "refus sur questions avec réponse": 0.14285714285714285,
+        "refus sur questions hors périmètre": 1.0,
+        "réponses données": 24,
+        "mauvaise langue": 0,
+        "retraduites par le code": 0,
+        "sans citation (RAG)": 0,
+        "citation invalide": 0,
+        "temps de génération moyen (s)": 9.203125
+      },
+      "3": {
+        "questions avec réponse": 28,
+        "questions hors périmètre": 4,
+        "refus sur questions avec réponse": 0.14285714285714285,
+        "refus sur questions hors périmètre": 1.0,
+        "réponses données": 24,
+        "mauvaise langue": 0,
+        "retraduites par le code": 0,
+        "sans citation (RAG)": 0,
+        "citation invalide": 0,
+        "temps de génération moyen (s)": 9.20625
+      }
+    },
+    "n_graines": 3
+  },
+  "B RAG BM25": {
+    "par_graine": {
+      "1": {
+        "questions avec réponse": 28,
+        "questions hors périmètre": 4,
+        "refus sur questions avec réponse": 0.25,
+        "refus sur questions hors périmètre": 1.0,
+        "bon passage dans le contexte": 0.6428571428571429,
+        "faux refus (bon passage présent)": 0.1111111111111111,
+        "réponse sans le bon passage": 0.5,
+        "réponses données": 21,
+        "mauvaise langue": 0,
+        "retraduites par le code": 0,
+        "sans citation (RAG)": 0,
+        "citation invalide": 1,
+        "temps de génération moyen (s)": 40.315625
+      },
+      "2": {
+        "questions avec réponse": 28,
+        "questions hors périmètre": 4,
+        "refus sur questions avec réponse": 0.2857142857142857,
+        "refus sur questions hors périmètre": 1.0,
+        "bon passage dans le contexte": 0.6428571428571429,
+        "faux refus (bon passage présent)": 0.1111111111111111,
+        "réponse sans le bon passage": 0.4,
+        "réponses données": 20,
+        "mauvaise langue": 0,
+        "retraduites par le code": 2,
+        "sans citation (RAG)": 0,
+        "citation invalide": 1,
+        "temps de génération moyen (s)": 44.0875
+      },
+      "3": {
+        "questions avec réponse": 28,
+        "questions hors périmètre": 4,
+        "refus sur questions avec réponse": 0.2857142857142857,
+        "refus sur questions hors périmètre": 1.0,
+        "bon passage dans le contexte": 0.6428571428571429,
+        "faux refus (bon passage présent)": 0.1111111111111111,
+        "réponse sans le bon passage": 0.4,
+        "réponses données": 20,
+        "mauvaise langue": 0,
+        "retraduites par le code": 2,
+        "sans citation (RAG)": 0,
+        "citation invalide": 0,
+        "temps de génération moyen (s)": 37.790625
+      }
+    },
+    "n_graines": 3
+  },
+  "C RAG hybride": {
+    "par_graine": {
+      "1": {
+        "questions avec réponse": 28,
+        "questions hors périmètre": 4,
+        "refus sur questions avec réponse": 0.14285714285714285,
+        "refus sur questions hors périmètre": 1.0,
+        "bon passage dans le contexte": 0.75,
+        "faux refus (bon passage présent)": 0.09523809523809523,
+        "réponse sans le bon passage": 0.7142857142857143,
+        "réponses données": 24,
+        "mauvaise langue": 0,
+        "retraduites par le code": 1,
+        "sans citation (RAG)": 0,
+        "citation invalide": 0,
+        "temps de génération moyen (s)": 40.034375
+      },
+      "2": {
+        "questions avec réponse": 28,
+        "questions hors périmètre": 4,
+        "refus sur questions avec réponse": 0.17857142857142858,
+        "refus sur questions hors périmètre": 1.0,
+        "bon passage dans le contexte": 0.75,
+        "faux refus (bon passage présent)": 0.09523809523809523,
+        "réponse sans le bon passage": 0.5714285714285714,
+        "réponses données": 23,
+        "mauvaise langue": 0,
+        "retraduites par le code": 1,
+        "sans citation (RAG)": 0,
+        "citation invalide": 0,
+        "temps de génération moyen (s)": 39.521875
+      },
+      "3": {
+        "questions avec réponse": 28,
+        "questions hors périmètre": 4,
+        "refus sur questions avec réponse": 0.17857142857142858,
+        "refus sur questions hors périmètre": 1.0,
+        "bon passage dans le contexte": 0.75,
+        "faux refus (bon passage présent)": 0.09523809523809523,
+        "réponse sans le bon passage": 0.5714285714285714,
+        "réponses données": 23,
+        "mauvaise langue": 0,
+        "retraduites par le code": 1,
+        "sans citation (RAG)": 0,
+        "citation invalide": 0,
+        "temps de génération moyen (s)": 37.3375
+      }
+    },
+    "n_graines": 3
+  }
+}

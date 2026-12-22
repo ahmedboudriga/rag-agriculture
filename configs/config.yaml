@@ -17,17 +17,18 @@ retrieval:
   top_k: 5
   dense_model: intfloat/multilingual-e5-small
   rrf_k: 60
+  alpha: 0.7           # poids des embeddings dans l'hybride (choisi sur le dev)
 
 generation:
   backend: ollama
   model: gemma3:4b
-  num_ctx: 8192             # contexte fixé explicitement : sinon Ollama peut tronquer en silence
+  num_ctx: 4096             # contexte fixé explicitement : sinon Ollama peut tronquer en silence
   num_predict: 400          # longueur maximale de la réponse (jetons)
   temperature: 0.0          # développement ; les résultats finaux : voir journal
   seed: 42
   top_k_passages: 5
   retriever: hybrid_w0.7    # nom de la méthode dans results/retrieval_<split>_par_question.csv
-  prompt_version: v3
+  prompt_version: v2
   timeout_s: 600
 
 extraction:

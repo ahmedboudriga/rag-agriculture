@@ -165,3 +165,14 @@ Notation : graine 1 uniquement, feuilles blind_sheet --split test --seed 1 (cle 
 - Limite : en-têtes OCR déformés résiduels dans ble_fr_002 (mesure ci-dessus), non corrigés car le corpus est gelé.
 - 2026-11-29 : doublons accidentels (q074, q075 en triple) retirés du fichier de questions et des résultats de génération ; dev = 43 questions (29 avec réponse, 10 hors domaine, 4 hors corpus).
 - 2026-11-29 : première baseline LLM seul (llm_seul) écartée : sa phrase de refus mentionnait des « documents », ce qui provoquait 8 refus sur 9 en arabe. Fichier conservé pour mémoire. Baseline corrigée : llm_seul_v2.
+
+## Correctif : utilisations antérieures du jeu de test
+
+Ajouté le 2026-12-22. Remplace les mentions « avant toute lecture du test » et « une seule lecture ».
+- 2026-12-01 : recherche sur le test (--equiv).
+- 2026-12-02 : génération sur le test (prompt v3, 3 modes, 3 graines) ; comptes de refus et de citations consultés.
+- Ensuite : v3 remplacé par v2 / v2.1, ces comptes étant connus. Réponses du premier test lues avant v2 / v2.1 (déclaration de l'auteur) : je ne sais plus.
+- 2026-12-15 : nouvelle génération sur le test (llm_seul_v2, BM25 v2.1, hybride v2.1).
+- 2026-12-21 : deux lectures du test dans results/test_runs.log.
+- Dates incohérentes dans le journal (29/11 contre commits du 06/12) pour les travaux v2.1.
+Conséquence : les résultats finaux ne proviennent pas d'un test jamais utilisé.
