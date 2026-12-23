@@ -1,0 +1,70 @@
+id,config,qid,langue,exactitude,fidelite,commentaire
+R001,C,q014,fr,2,2,
+R002,C,q008,fr,1,1,"Réponse parle de ETr/ETa et densité de plantation, pas de ETc=ET0×Kc×Kr comme la référence"
+R003,B,q026,fr,1,1,Omet rotation 3 ans et labour profond ; passages les contiennent
+R004,C,q051,ar,1,1,Omet آلة معدلة وكميات مصادق عليها présents dans les passages
+R005,A,q001,fr,0,,Inverse le rôle des fortes chaleurs (dit qu'elles augmentent le risque)
+R006,B,q057,fr,2,1,"Ajoute des détails hors référence (équipements, inconvénients) partiellement hors sujet mais soutenu"
+R007,A,q019,fr,0,,Confusion totale : parle de fumée appliquée comme traitement
+R008,B,q050,ar,1,1,Donne 120-140 kg K mais omet les 250-300 kg sulfate pourtant dans le passage
+R009,C,q044,fr,2,2,
+R010,C,q026,fr,1,1,Omet rotation 3 ans et labour profond ; passages les contiennent
+R011,C,q019,fr,2,2,
+R012,B,q055,fr,2,2,
+R013,A,q004,fr,0,,"Cite ""Verticilliopsis"" — nom erroné ; ne mentionne pas œil de paon ni cuivre"
+R014,B,q014,fr,2,2,
+R015,A,q046,fr,0,,"Réponse générique ; ""rhéologie"" est un terme erroné ; manque critères clés"
+R016,B,q024,fr,2,2,
+R017,B,q011,fr,1,1,Donne filtre à sable + gravier fin (correct) mais omet tamis et disques présents dans le passage
+R018,A,q024,fr,0,,Dit fin octobre-mi novembre au lieu de 10-25 novembre ; aucun passage
+R019,C,q027,ar,0,2,Refus non normalisé ; les passages cités ne contiennent pas la stratégie جهازي+تلامسي
+R020,A,q051,ar,0,,Dit رطوبة منخفضة (humidité faible) alors que la référence exige ≥60% ; température erronée
+R021,A,q055,fr,0,,Ne mentionne pas les 8 jours ni les étamines
+R022,A,q057,fr,0,,Dit goutte-à-goutte au lieu de aspersion
+R023,A,q018,fr,1,,Réponse générique correcte sur fond mais pas de mention irrigation déficitaire ni régions tunisiennes
+R024,C,q043,fr,2,2,
+R025,A,q035,ar,0,,"Invente des conseils (phosphore, sur-irrigation) non dans la référence"
+R026,C,q036,ar,1,1,Omet مكافحة ذبابة الزيتون présente dans [1] ; ajoute Méfonoxam non soutenu par [4]
+R027,A,q026,fr,0,,"Réponse générique ; ne mentionne pas rotation, labour, glyphosate"
+R028,C,q037,ar,1,1,Omet أشجار اليافعة الأكثر حساسية ; ajoute détail sur أنسجة طرية non soutenu
+R029,B,q043,fr,2,2,
+R030,C,q018,fr,2,2,
+R031,B,q044,fr,2,2,
+R032,B,q001,fr,2,2,
+R033,B,q019,fr,2,2,
+R034,C,q029,ar,1,1,Mentionne transmission par graines (correct) mais description complexe partiellement non soutenue
+R035,A,q027,ar,0,,Invente stratégie (familles différentes) au lieu de جهازي+تلامسي
+R036,A,q011,fr,0,,Dit sable grossier au lieu de gravier fin ; aucun passage
+R037,C,q004,fr,2,2,
+R038,C,q035,ar,1,1,"Omet مسافة ملائمة, تقليم للتهوئة, نقص البوتاسيوم, أصناف بشرة غليظة ; ajoute éléments hors référence"
+R039,C,q024,fr,2,2,
+R040,A,q053,fr,0,,Hallucination complète : parle d'écureuils
+R041,B,q015,fr,0,0,Décrit réservoir fermé (concentration variable) au lieu de taux constant ; [3] hors sujet
+R042,A,q023,fr,0,,Identifie rouille au lieu de septoriose
+R043,B,q036,ar,1,2,Omet مكافحة ذبابة ثمار الزيتون ; tout le reste est soutenu par [1]
+R044,B,q023,fr,2,2,
+R045,B,q012,fr,1,1,Donne contexte général mais ne cite pas explicitement le problème d'extrapolation individuelle → erreurs
+R046,B,q037,ar,1,0,Omet أشجار اليافعة ; ajoute أنسجة طرية non dans passage [2] ; اللون البني correct
+R047,B,q027,ar,0,2,Refus non normalisé ; fidélité correcte (passage [5] ne contient pas l'info)
+R048,B,q051,ar,1,0,Contenu partiellement correct mais cite [11] inexistant ; citation invalide
+R049,A,q015,fr,0,,Réponse générique ; ne mentionne pas protocole eau claire / 2‰ / rinçage
+R050,C,q012,fr,2,2,
+R051,C,q030,ar,1,1,Omet حجر الزراعي présent dans [2]
+R052,C,q057,fr,2,2,
+R053,C,q055,fr,2,1,Point clé (8 jours) correct ; mais [2][3] sur olivier cités pour blé — not soutenu
+R054,A,q008,fr,0,,Réponse générique ; ne mentionne pas ETc/ET0/Kc/Kr
+R055,A,q044,fr,0,,Cite rouille/septoriose/giberelle au lieu de charbons/caries
+R056,C,q050,ar,2,2,
+R057,A,q014,fr,0,,"Donne 0,4-0,6 au lieu de 0,3/0,4/0,5 selon stades ; définition Kc erronée"
+R058,A,q042,fr,0,,Chiffres et régions inventés
+R059,B,q030,ar,1,2,Omet حجر الزراعي ; tout ce qu'elle affirme est soutenu par [2]
+R060,A,q012,fr,1,,Identifie le problème individuel/extrapolation mais ajoute vent/ombre/évaporation sol non dans référence
+R061,C,q023,fr,2,2,
+R062,A,q036,ar,0,,"Identifie Pseudomonas savastanoi (bactérie, pas le bon pathogène) ; hallucination"
+R063,C,q011,fr,1,1,Réponse restructurée autour de source eau plutôt que charge ; ne dit pas gravier fin
+R064,A,q043,fr,1,,Mentionne irrigation et fertilisation azotée mais omet diversification et compétitivité
+R065,B,q053,fr,1,1,Ne répond pas sur traditionnelle vs moderne ; omet panneaux bois/deltaméthrine/mensuel
+R066,B,q029,ar,1,1,Couvre البذور et التربة/بقايا ; mais [5] dit transmission EXCLUSIVEMENT par graines — contradiction partielle
+R067,C,q042,fr,0,1,Donne rendements t/ha au lieu de marges TND ; régions erronées ; passages ne contiennent pas les marges
+R068,A,q037,ar,0,,Décrit عفن أبيض/رمادي au lieu de اللون البني لأوعية النسغ
+R069,C,q001,fr,2,2,
